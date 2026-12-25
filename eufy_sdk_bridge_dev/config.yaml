@@ -1,6 +1,6 @@
 # DEV / EDGE channel. Runs separately from the stable add-on; run only one bridge per eufy account.
 name: eufy-sdk bridge (dev)
-version: "0.7.0-dev.1"
+version: "0.7.0-dev.2"
 slug: eufy_sdk_bridge_dev
 stage: experimental
 description: Development/edge build of the ha-eufy-sdk bridge — tracks the FroodyHoop fork.
