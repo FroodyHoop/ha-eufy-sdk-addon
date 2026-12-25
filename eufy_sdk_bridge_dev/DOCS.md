@@ -90,3 +90,21 @@ Stream keeps restarting, a change says OK but nothing happens, no devices, repea
 events: see the bridge's
 [troubleshooting guide](https://github.com/mega-yfue/ha-eufy-sdk-bridge/blob/main/docs/troubleshooting.md).
 It also lists what to include when reporting a problem.
+
+
+## Local HomeBase 3 recording archive
+
+The dev bridge can automatically download completed HomeBase 3 recordings into the add-on's persistent
+storage. When enabled, the existing `/recording/<serial>/<name>` endpoint serves an archived MP4
+directly instead of downloading and muxing it from the HomeBase for each playback. Recordings not yet
+archived continue to use the normal HomeBase path.
+
+Enable **Recordings archive** in the add-on options. Files are stored under `/data/recordings`, which
+survives add-on restarts. The archive is off by default because it uses local disk space and downloads
+recordings in the background.
+
+| Option | Default | Description |
+| --- | --- | --- |
+| `recordings_archive` | `false` | Enable background archiving of completed HomeBase 3 recordings |
+| `recordings_poll_ms` | `120000` | How often the bridge checks for new recordings (ms) |
+| `recordings_settle_ms` | `10000` | Delay after a recording ends before downloading it (ms) |
